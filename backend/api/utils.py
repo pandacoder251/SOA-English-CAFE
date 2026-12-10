@@ -6,7 +6,7 @@ from .models import Document, DocumentPage
 from docx2pdf import convert
 import tempfile
 
-POPPLER_PATH = r'C:\poppler-25.11.0\Library\bin'
+POPPLER_PATH = os.environ.get("POPPLER_PATH")
 
 def docx_to_pdf(docx_path):
     temp_pdf = tempfile.NamedTemporaryFile(delete=False, suffix='.pdf')
